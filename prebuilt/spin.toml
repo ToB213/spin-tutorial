@@ -1,0 +1,13 @@
+spin_manifest_version = 2
+
+[application]
+name = "prebuilt-demo"
+version = "0.1.0"
+
+[[trigger.http]]
+route = "/..."
+component = "hello"
+
+[component.hello]
+source = "hello.wasm"
+allowed_outbound_hosts = []
