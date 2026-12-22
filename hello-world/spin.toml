@@ -1,0 +1,20 @@
+#:schema https://schemas.spinframework.dev/spin/manifest-v2/latest.json
+
+spin_manifest_version = 2
+
+[application]
+name = "hello-world"
+version = "0.1.0"
+authors = ["ToB213 <tob213.dev@gmail.com>"]
+description = ""
+
+[[trigger.http]]
+route = "/hello"
+component = "hello-world"
+
+[component.hello-world]
+source = "target/wasm32-wasip2/release/hello_world.wasm"
+allowed_outbound_hosts = []
+[component.hello-world.build]
+command = "cargo build --target wasm32-wasip2 --release"
+watch = ["src/**/*.rs", "Cargo.toml"]
